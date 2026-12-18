@@ -1,13 +1,18 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const scoreElement = document.getElementById("score");
+const highScoreElement = document.getElementById("highScore"); // Dipindah ke atas
 const restartBtn = document.getElementById("restartBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const difficultySelect = document.getElementById("difficultySelect");
 
-const box = 20; 
-const cols = canvas.width / box;  // 30 petak mendatar
-const rows = canvas.height / box; // 20 petak menurun
+const box = 20;
+const cols = Math.floor(canvas.width / box);  // Otomatis ikut lebar kanvas (misal 360 -> 18)
+const rows = Math.floor(canvas.height / box); // Otomatis ikut tinggi kanvas (misal 520 -> 26)
+
+// Ambil rekor lama dari memori browser (dipindah ke atas)
+let highScore = parseInt(localStorage.getItem("snakeHighScore")) || 0;
+if (highScoreElement) highScoreElement.textContent = highScore;
 
 let snake = [];
 let food = {};
@@ -21,22 +26,24 @@ let isGameOver = false;
 
 // 1. Inisialisasi / Reset Game
 function initGame() {
+    const startX = Math.floor(cols / 2);
+    const startY = Math.floor(rows / 2);
     snake = [
-        { x: 8 * box, y: 10 * box },
-        { x: 7 * box, y: 10 * box },
-        { x: 6 * box, y: 10 * box }
+        { x: startX * box, y: startY * box },
+        { x: (startX - 1) * box, y: startY * box },
+        { x: (startX - 2) * box, y: startY * box }
     ];
     score = 0;
     dx = box;
     dy = 0;
     isPaused = false;
     isGameOver = false;
-    
+
     scoreElement.textContent = score;
     pauseBtn.textContent = "Pause (Spasi)";
     pauseBtn.classList.remove("is-paused");
     pauseBtn.disabled = false;
-    
+
     spawnFood();
 
     const currentSpeed = parseInt(difficultySelect.value);
@@ -46,12 +53,12 @@ function initGame() {
 
 // 2. Fungsi Jeda / Lanjutkan Game
 function togglePause() {
-    if (isGameOver) return; // Tidak bisa pause jika sudah Game Over
+    if (isGameOver) return;
 
-    isPaused = !isPaused; // Membalik status (true menjadi false, atau sebaliknya)
+    isPaused = !isPaused;
 
     if (isPaused) {
-        clearInterval(gameLoop); // Hentikan detak pergerakan ular
+        clearInterval(gameLoop);
         pauseBtn.textContent = "Lanjutkan (Spasi)";
         pauseBtn.classList.add("is-paused");
         drawPauseOverlay();
@@ -59,7 +66,7 @@ function togglePause() {
         pauseBtn.textContent = "Pause (Spasi)";
         pauseBtn.classList.remove("is-paused");
         const currentSpeed = parseInt(difficultySelect.value);
-        gameLoop = setInterval(updateGame, currentSpeed); // Jalankan lagi
+        gameLoop = setInterval(updateGame, currentSpeed);
     }
     pauseBtn.blur();
 }
@@ -102,10 +109,9 @@ function moveSnake() {
         score += 10;
         scoreElement.textContent = score;
         if (score > highScore) {
-        highScore = score;
-        highScoreElement.textContent = highScore;
-        // Simpan rekor baru secara permanen ke browser
-        localStorage.setItem("snakeHighScore", highScore);
+            highScore = score;
+            if (highScoreElement) highScoreElement.textContent = highScore;
+            localStorage.setItem("snakeHighScore", highScore);
         }
         spawnFood();
     } else {
@@ -132,7 +138,7 @@ function drawBoard() {
 // 7. Cek tabrakan dinding atau tubuh sendiri
 function checkGameOver() {
     const head = snake[0];
-    const hitWall = head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height;
+    const hitWall = head.x < 0 || head.x >= cols * box || head.y < 0 || head.y >= rows * box;
 
     let hitSelf = false;
     for (let i = 1; i < snake.length; i++) {
@@ -151,13 +157,13 @@ function drawGameOver() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 32px sans-serif";
+    ctx.font = "bold 28px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 10);
 
-    ctx.font = "16px sans-serif";
+    ctx.font = "14px sans-serif";
     ctx.fillStyle = "#94a3b8";
-    ctx.fillText("Tekan 'Mulai Ulang' untuk main lagi", canvas.width / 2, canvas.height / 2 + 25);
+    ctx.fillText("Tekan 'Mulai Ulang' untuk main lagi", canvas.width / 2, canvas.height / 2 + 22);
 }
 
 // 9. Tampilan layar saat Pause
@@ -166,20 +172,19 @@ function drawPauseOverlay() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = "#f59e0b";
-    ctx.font = "bold 32px sans-serif";
+    ctx.font = "bold 28px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("PAUSED", canvas.width / 2, canvas.height / 2 - 10);
 
-    ctx.font = "16px sans-serif";
+    ctx.font = "14px sans-serif";
     ctx.fillStyle = "#e2e8f0";
-    ctx.fillText("Tekan Spasi atau 'Lanjutkan' untuk bermain", canvas.width / 2, canvas.height / 2 + 25);
+    ctx.fillText("Tekan Spasi / 'Lanjutkan'", canvas.width / 2, canvas.height / 2 + 22);
 }
 
 // 10. Pengaturan arah gerak
 function changeDirection(newDx, newDy) {
-    // Abaikan tombol panah jika sedang dijeda atau belokan ganda
     if (isPaused || changingDirection) return;
-    
+
     const goingUp = dy === -box;
     const goingDown = dy === box;
     const goingRight = dx === box;
@@ -196,7 +201,7 @@ document.addEventListener("keydown", (event) => {
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) {
         event.preventDefault();
     }
-    if (event.key === " ")          togglePause(); // Tombol Spasi untuk Pause/Resume
+    if (event.key === " ")          togglePause();
     if (event.key === "ArrowLeft")  changeDirection(-box, 0);
     if (event.key === "ArrowUp")    changeDirection(0, -box);
     if (event.key === "ArrowRight") changeDirection(box, 0);
@@ -221,9 +226,3 @@ restartBtn.addEventListener("click", () => {
 });
 
 initGame();
-
-const highScoreElement = document.getElementById("highScore");
-
-// Ambil rekor lama dari memori browser (jika belum pernah main, nilainya 0)
-let highScore = localStorage.getItem("snakeHighScore") || 0;
-highScoreElement.textContent = highScore;
