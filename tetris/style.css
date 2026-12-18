@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #0f172a;
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+/* Bodi luar modern */
+.handheld-casing {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    max-width: 410px;
+    width: 100%;
+}
+
+/* Bingkai dalam layar */
+.lcd-bezel {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Area layar gelap & pembagian kiri-kanan */
+.lcd-screen {
+    background-color: #020617;
+    border: 2px solid #38bdf8;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    color: #f8fafc;
+}
+
+canvas#gameCanvas {
+    background-color: #020617;
+    border: 1px solid #1e293b;
+    width: 68%;
+    height: auto;
+    display: block;
+}
+
+/* Panel info di kanan layar */
+.lcd-sidebar {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #e2e8f0;
+}
+
+.info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    border-bottom: 1px dashed rgba(226, 232, 240, 0.25);
+    padding-bottom: 4px;
+}
+
+.info-box:last-child {
+    border-bottom: none;
+    align-items: center;
+}
+
+.label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #94a3b8;
+}
+
+.value {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #38bdf8;
+}
+
+canvas#nextCanvas {
+    width: 100%;
+    max-width: 72px;
+    height: auto;
+    margin-top: 4px;
+}
+
+/* Tombol Pause & Reset kecil */
+.system-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.sys-btn {
+    background-color: #334155;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sys-btn:active {
+    transform: translateY(2px);
+}
+
+/* Tombol arah & Rotate */
+.controls-pad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding: 0 4px;
+}
+
+.d-pad {
+    display: flex;
+    gap: 8px;
+}
+
+.arcade-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #eab308;
+    color: #1f2419;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #a16207;
+}
+
+.arcade-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a16207;
+}
+
+.rotate-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #991b1b;
+}
+
+.rotate-btn small {
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+}
+
+.rotate-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #991b1b;
+}
+
+.keyboard-hint {
+    margin-top: 16px;
+    font-size: 0.68rem;
+    text-align: center;
+    color: #94a3b8;
+    font-weight: 700;
+}

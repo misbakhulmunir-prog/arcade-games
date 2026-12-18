@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Retro - Brick Game 90-an</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="handheld-casing">
+<a href="../" style="display:inline-block; margin-bottom:12px; color:#94a3b8; text-decoration:none; font-size:0.85rem;">← Kembali ke Menu</a>
+        <div class="lcd-bezel">
+            <div class="lcd-screen">
+                <!-- Area Utama Tetris (10 kolom x 20 baris) -->
+                <canvas id="gameCanvas" width="240" height="480"></canvas>
+
+                <!-- Panel Info Kanan di dalam Layar LCD -->
+                <div class="lcd-sidebar">
+                    <div class="info-box">
+                        <span class="label">SCORE</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">HI-SCORE</span>
+                        <span id="highScore" class="value">0</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">LEVEL</span>
+                        <span id="level" class="value">1</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">LINES</span>
+                        <span id="lines" class="value">0</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="label">NEXT</span>
+                        <canvas id="nextCanvas" width="80" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Sistem Kecil (Pause & Reset) -->
+        <div class="system-buttons">
+            <button id="pauseBtn" class="sys-btn">PAUSE</button>
+            <button id="restartBtn" class="sys-btn">RESET</button>
+        </div>
+
+        <!-- Tombol Kontrol Fisik ala Gimbot -->
+        <div class="controls-pad">
+            <div class="d-pad">
+                <button id="btnLeft" class="arcade-btn">◀</button>
+                <button id="btnDown" class="arcade-btn">▼</button>
+                <button id="btnRight" class="arcade-btn">▶</button>
+            </div>
+            <button id="btnRotate" class="rotate-btn">↻<br><small>ROTATE</small></button>
+        </div>
+
+        <div class="keyboard-hint">
+            Keyboard: ← → Gerak | ↓ Turun Cepat | ↑ / Spasi Putar | P Pause
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Blaster - Tembak Bata Modern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-wrapper">
+<a href="../" style="display:inline-block; margin-bottom:12px; color:#94a3b8; text-decoration:none; font-size:0.85rem;">← Kembali ke Menu</a>
+        <header class="game-header">
+            <div class="header-top">
+                <div class="brand">
+                    <h1>BRICK BLASTER</h1>
+                    <p>Hancurkan bata sebelum menyentuh bawah</p>
+                </div>
+
+                <!-- Menu Kecepatan Bata Turun -->
+                <select id="difficultySelect" class="difficulty-select" title="Kecepatan Bata">
+                    <option value="5000">Very Easy (Sangat Lambat)</option>
+                    <option value="4000">Easy (Lambat)</option>
+                    <option value="3000" selected>Medium (Sedang)</option>
+                    <option value="2000">Hard (Cepat)</option>
+                </select>
+            </div>
+
+            <div class="stats">
+                <div class="stat-pill">SKOR <span id="score">0</span></div>
+                <div class="stat-pill best">BEST <span id="highScore">0</span></div>
+                <div class="stat-pill level">LVL <span id="level">1</span></div>
+            </div>
+        </header>
+
+        <div class="canvas-card">
+            <canvas id="gameCanvas" width="400" height="520"></canvas>
+        </div>
+
+        <div class="action-bar">
+            <button id="pauseBtn" class="btn btn-secondary">Pause (P)</button>
+            <button id="restartBtn" class="btn btn-primary">Mulai Ulang</button>
+        </div>
+
+        <!-- Kontrol sentuh untuk HP -->
+        <div class="touch-controls">
+            <button id="btnLeft" class="touch-btn">◀</button>
+            <button id="btnFire" class="touch-btn fire-btn">TEMBAK</button>
+            <button id="btnRight" class="touch-btn">▶</button>
+        </div>
+
+        <div class="hint">
+            Keyboard: ← → Geser | Spasi / ↑ Tembak | P Pause
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

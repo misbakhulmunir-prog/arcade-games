@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Snake Klasik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+<a href="../" style="display:inline-block; margin-bottom:12px; color:#94a3b8; text-decoration:none; font-size:0.85rem;">← Kembali ke Menu</a>
+        <header class="game-header">
+            <h1>Snake Game</h1>
+            
+            <div class="header-controls">
+                <!-- Pilihan Tingkat Kecepatan -->
+                <select id="difficultySelect" class="difficulty-select" title="Pilih Tingkat Kecepatan">
+                    <option value="500">Very Easy (Super Lambat)</option>
+                    <option value="400">Easy (Lambat)</option>
+                    <option value="300" selected>Medium (Sedang)</option>
+                    <option value="200">Hard (Cepat)</option>
+                    <option value="100">Very Hard (Sangat Cepat)</option>
+                </select>
+
+                <div class="score-board">Skor: <span id="score">0</span> | Best: <span id="highScore">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Area kanvas diperlebar menjadi 600x400 (30x20 petak) -->
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+        <div class="controls-info">
+            Gunakan tombol panah keyboard (↑ ↓ ← →) atau tombol di bawah
+        </div>
+
+        <!-- Tombol kontrol untuk layar sentuh / HP -->
+        <div class="touch-controls">
+            <button id="btnUp" class="ctrl-btn">▲</button>
+            <div class="middle-row">
+                <button id="btnLeft" class="ctrl-btn">◀</button>
+                <button id="btnDown" class="ctrl-btn">▼</button>
+                <button id="btnRight" class="ctrl-btn">▶</button>
+            </div>
+        </div>
+
+        <!-- Ganti baris <button id="restartBtn"...> yang lama dengan bagian ini -->
+        <div class="action-buttons">
+            <button id="pauseBtn" class="pause-btn">Pause (Spasi)</button>
+            <button id="restartBtn" class="restart-btn">Mulai Ulang</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
